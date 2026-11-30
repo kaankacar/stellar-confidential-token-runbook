@@ -1,6 +1,6 @@
 # Friction log, full: Confidential Tokens on Stellar
 
-Everything we hit, our own mistakes and tooling included. The partner-facing rows (O1 to O10) are in [friction-log.md](friction-log.md). Bri's rows come from building Who Ate Gerald? on the developer preview (July to September 2026, soroban-sdk 26.1.0, SDK vendored at `b3da4fe`); Kaan's from running the six steps on `stellar-confidential` 0.8.0 on 23 November 2026 with the SDK at `aad1706`. Status: fixed, open, or by design. Rows about Stellar tooling carry a workaround and no ask.
+Everything I hit, my own mistakes and tooling included, plus the rows from Bri Wylde's write-up. The partner-facing rows (O1 to O10) are in [friction-log.md](friction-log.md). Bri's rows come from building Who Ate Gerald? on the developer preview (July to September 2026, soroban-sdk 26.1.0, SDK vendored at `b3da4fe`); mine from running the six steps on `stellar-confidential` 0.8.0 on 23 November 2026 with the SDK at `aad1706`. Status: fixed, open, or by design. Rows about Stellar tooling carry a workaround and no ask.
 
 ## A. Release and SDK packaging
 

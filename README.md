@@ -68,4 +68,4 @@ Both wrap the native XLM Stellar Asset Contract. Testnet only; there is no confi
 
 ## Field note
 
-This repo is the runbook behind Field Note No. 04, "Confidential Tokens on Stellar", co-written with Bri Wylde. The write-up, the friction logs, the run logs, the card and the stills live in [docs/field-note](docs/field-note).
+This repo is the runbook behind Field Note No. 04, "Confidential Tokens on Stellar". The demo is Bri Wylde's game, and her write-up of it is the source for the game sections of the note. The note, the friction logs, the run logs, the card and the stills live in [docs/field-note](docs/field-note).
