@@ -62,7 +62,7 @@ docs/field-note/runs/*.log  card/  shots.mjs  typer.html  shots/  clips/  assemb
 
 ## Docs and hand-in (owner: Kaan's session)
 - Write-up `docs/field-note/confidential-tokens-field-note.md`: Attribution; 1 What we built; 2 How it went (2a the game, 2b the six steps on v0.8.0); 3 The mental model that made it click; 4 Friction log; 5 Where we think this goes; 6 Try it yourself. Short sentences, no em dashes, ISO Z timestamps, only numbers that carry a finding.
-- `friction-log.md`: `# | While doing | What went wrong | Fix or workaround | Status`, rows O1… for OpenZeppelin only, each Fix cell ends with "Ask: …", Status fixed / open / by design. `friction-log-full.md`: sections A Release and SDK packaging, B Keys and registration, C Proving and submitting, D Reading state back, E Docs and tooling.
+- `friction-log.md`: `# | While doing | What went wrong | Fix or workaround`, rows O1… for OpenZeppelin only, each Fix cell ends with "Ask: …". No Status column (removed 30 Nov: every row was "open" and Kaan found the column pointless; the full log marks by-design and fixed rows inside the Fix cell). `friction-log-full.md`: sections A Release and SDK packaging, B Keys and registration, C Proving and submitting, D Reading state back, E Docs and tooling.
 - Stills `DR-6_confidential-tokens-field-note_<NN>-<slug>.png`, video `DR-6_confidential-tokens-field-note_<date>.mp4`, Drive `Demos + Field Notes/Confidential Tokens`, Google Docs by markdown import, Notion page from the Field Notes template, DR-6 Deliverable link, Bri reviews before Shipped.
 
 ## Conventions
@@ -81,3 +81,5 @@ Runs 0b, 2b, 3b (own deployment, token `CCVEVX5GVSVHEKVW4LBQITNSMLFD4Z7YTDFDAINZ
 Notion draft: https://app.notion.com/p/4216aaa26f6981a7b70ddd56328f98cf (child of the Field Notes Template page, next to Maz's example; card as cover). DR-6 Deliverable set to it on 23 Nov; Status left In progress for Bri's review.
 
 **30 Nov 2026, single author.** Kaan: Bri is not a co-author; the brief says reframe her draft. The note is now in Kaan's first person throughout (sections 1 "What I built" and 5 "Where I think this goes"). Attribution names Kaan as the builder and credits Bri's game and her unpublished write-up as the source for sections 1, 2a and 3 and three friction rows; her findings stay in third person. README and both friction-log intros match. Runbook, logs, card, stills and video unchanged. Bri's review is no longer a gate for Shipped; she gets an FYI with the link. Notion draft and the Drive writeup doc updated in place.
+
+**30 Nov 2026, status column.** Kaan: the open/not-open Status column is pointless. Removed from both friction logs and from the Drive friction-log doc; by-design and fixed markers moved into the Fix cell of the full log.
