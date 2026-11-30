@@ -28,7 +28,7 @@ Everything I hit, my own mistakes and tooling included, plus the rows from Bri W
 | # | While doing | What went wrong | Fix or workaround | Status |
 |---|---|---|---|---|
 | C1 | Building a proof | The on-chain verifier accepts only keccak-transcript, non-zero-knowledge UltraHonk proofs. The bb.js default transcript fails on chain silently. The SDK's `CircuitProver` defaults are right; constructing one with `{ zk: true }` is for off-chain disclosure only. | Use the SDK's defaults. | by design |
-| C2 | Measuring a proof in Node 24 | Register 455 ms, transfer 765 ms, withdraw 637 ms; every proof 14,592 bytes; one prover 303 MB RSS. Bri's 128 MB workers cannot do it. | Browser or Node for proofs; merges need no proof. (O8) | open |
+| C2 | Measuring a proof in Node 24 | Register 455 ms, transfer 765 ms, withdraw 637 ms; every proof 14,592 bytes; one prover 303 MB RSS. Bri's 128 MB workers can't do it. | Browser or Node for proofs; merges need no proof. (O8) | open |
 | C3 | Constructing provers | Backend init loads WASM and the CRS, so a prover per circuit must be built once and reused, then destroyed. | `proverFor(name)` cache, `destroy()` in `finally`. | by design |
 | C4 | Registering the first account on the public deployment | 2.77 XLM: 8 archived entries restored inside the call (56 KB read and written). Bob's registration, 0.015 XLM. On the fresh own deployment, 0.021 XLM. | Expect it, or extend TTLs. (O5) | open |
 | C5 | Running the demo's `deploy.ts` | It hardcodes the deployer identity name `admin`. | Patched to `process.env.DEPLOYER ?? "admin"`; used a fresh `ctfn-deployer`. | open |

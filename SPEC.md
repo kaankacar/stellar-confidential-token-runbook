@@ -16,7 +16,7 @@ Repo `kaankacar/stellar-confidential-token-runbook`, local folder `/Users/kaanka
 - Install is a git dependency. pnpm 11 ignores `package.json` `pnpm.onlyBuiltDependencies` (the field the SDK README implies) and wants `allowBuilds` in `pnpm-workspace.yaml` with the exact tarball URL as the key.
 - The npm package named `stellar-confidential-token-sdk` (0.1.9) is an unrelated project.
 - API used here: `ChainClient`, `keypairSigner`, `CircuitProver` + `loadCircuit`, `buildRegisterWitness` + `submitRegister`, `submitDeposit`, `submitMerge`, `buildTransferWitness` + `submitTransfer`, `buildWithdrawWitness` + `submitWithdraw`, `StateEngine` + `JsonFileStore`, `fetchEvents`, `auditTransfer`, `auditWithdraw`, `skSigningPayload` + `deriveSk` + `deriveKeys`, `addressToField`.
-- Known gaps the SDK declares: no on-chain VK identity check before proving; no warning when a client has not synced within the RPC retention window; signer-root obligations left to the caller. The demo's `e2e.ts` derives keys from `randomScalar()`, which cannot be recovered.
+- Known gaps the SDK declares: no on-chain VK identity check before proving; no warning when a client has not synced within the RPC retention window; signer-root obligations left to the caller. The demo's `e2e.ts` derives keys from `randomScalar()`, which can't be recovered.
 
 ### The public 0.8.0 deployment (brozorec's, testnet, ledger 5371973, 2026-10-24)
 - token `CA642WUED6PACAQGVKSXND3DRSXGR7DP2L7TRHZORPWEPNRVGGN4L4ED` (vanilla: no admin, no freeze, no clawback)
