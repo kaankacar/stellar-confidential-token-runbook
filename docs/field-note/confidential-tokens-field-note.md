@@ -113,3 +113,7 @@ pnpm auditor -- --log runs/run3.log     # decrypt the transfer, check Bob's empt
 Set `AUDITOR_SECRET_HEX` in `.env` to the demo auditor's secret from `packages/app/lib/deployment.ts` of the [demo repo](https://github.com/brozorec/stellar-confidential-token-demo) before `pnpm auditor`. To deploy your own token, follow the demo repo's `pnpm build:contracts` and `pnpm deploy:contracts` with Stellar CLI 28.1.0 or newer, then put the four contract ids in `config/deployment.own.json` and add `--deployment own`.
 
 Read [OpenZeppelin's docs](https://docs.openzeppelin.com/stellar-contracts/tokens/confidential/confidential), the [protocol docs in the repo](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/confidential/docs) and the [privacy page](https://developers.stellar.org/docs/build/apps/privacy).
+
+## Changelog
+
+- **2 December 2026.** First version, on `stellar-confidential` 0.8.0 and the client SDK at commit `aad1706`.
