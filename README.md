@@ -1,6 +1,6 @@
 # Confidential tokens on Stellar: the six steps on the stable release
 
-The runbook half of Field Note No. 04, "Confidential Tokens on Stellar". The demo half is Bri Wylde's game [Who Ate Gerald?](https://gerald.stellar.buzz) ([source](https://github.com/briwylde08/who-ate-gerald)). This repo runs register, deposit, merge, confidential transfer, merge and withdraw on Stellar testnet against OpenZeppelin's `stellar-confidential` 0.8.0, then opens the transfer with the auditor's key. Every transaction is logged with its hash, ledger, fee and latency.
+The runbook half of the Field Note "Confidential Tokens on Stellar". The demo half is Bri Wylde's game [Who Ate Gerald?](https://gerald.stellar.buzz) ([source](https://github.com/briwylde08/who-ate-gerald)). This repo runs register, deposit, merge, confidential transfer, merge and withdraw on Stellar testnet against OpenZeppelin's `stellar-confidential` 0.8.0, then opens the transfer with the auditor's key. Every transaction is logged with its hash, ledger, fee and latency.
 
 ## The three verbs
 
@@ -68,4 +68,4 @@ Both wrap the native XLM Stellar Asset Contract. Testnet only; there is no confi
 
 ## Field note
 
-This repo is the runbook behind Field Note No. 04, "Confidential Tokens on Stellar". The demo is Bri Wylde's game, and her write-up of it is the source for the game sections of the note. The note, the friction logs, the run logs, the card and the stills live in [docs/field-note](docs/field-note).
+This repo is the runbook behind the Field Note "Confidential Tokens on Stellar". The demo is Bri Wylde's game, and her write-up of it is the source for the game sections of the note. The note, the friction logs, the run logs, the card and the stills live in [docs/field-note](docs/field-note).

@@ -1,4 +1,4 @@
-# Spec: Confidential Tokens on Stellar (Field Note No. 04, DR-6)
+# Spec: Confidential Tokens on Stellar (Field Note, DR-6)
 
 Repo `kaankacar/stellar-confidential-token-runbook`, local folder `/Users/kaankacar/ctfn`. The demo of this Field Note is Bri Wylde's game "Who Ate Gerald?" (https://gerald.stellar.buzz, https://github.com/briwylde08/who-ate-gerald). This repo holds the other half: the six confidential token steps and the auditor decrypt, run by Kaan on Stellar testnet against OpenZeppelin's stable release, with timestamped logs, stills and the write-up. Logs, timestamps and explorer links matter as much as the code.
 
@@ -41,7 +41,7 @@ Repo `kaankacar/stellar-confidential-token-runbook`, local folder `/Users/kaanka
 - Keys are recoverable: SEP-53 signature over `skSigningPayload(token, account)` by the Stellar keypair, verified, obtained twice, then `deriveSk` and `deriveKeys`. Never `randomScalar()` for an account that registers.
 - Every log line that mentions a transaction carries its hash, ledger and fee. Openings (`r`), secret scalars and signer roots never reach a log.
 - No feedback aimed at Stellar or SDF anywhere. Stellar-side facts (the stale privacy page) go in `friction-log-full.md` as plain rows with a workaround, never with an Ask.
-- Card caption: `Confidential Tokens on Stellar` / `No. 04` / `register / transfer / audit` / `2026`.
+- Card caption: `Confidential Tokens on Stellar` / `register / transfer / audit` / `2026` (the series number came off on 2 Dec, see the addendum).
 
 ## Repo layout
 ```
@@ -83,3 +83,5 @@ Notion draft: https://app.notion.com/p/4216aaa26f6981a7b70ddd56328f98cf (child o
 **30 Nov 2026, single author.** Kaan: Bri is not a co-author; the brief says reframe her draft. The note is now in Kaan's first person throughout (sections 1 "What I built" and 5 "Where I think this goes"). Attribution names Kaan as the builder and credits Bri's game and her unpublished write-up as the source for sections 1, 2a and 3 and three friction rows; her findings stay in third person. README and both friction-log intros match. Runbook, logs, card, stills and video unchanged. Bri's review is no longer a gate for Shipped; she gets an FYI with the link. Notion draft and the Drive writeup doc updated in place.
 
 **30 Nov 2026, status column.** Kaan: the open/not-open Status column is pointless. Removed from both friction logs and from the Drive friction-log doc; by-design and fixed markers moved into the Fix cell of the full log.
+
+**2 Dec 2026, Maz's review and Kaan's doc edits.** Maz reviewed the Notion draft on 1 Dec: drop the series number from the card (Field Notes may not publish in the internal order; this one may go out first), replace the preface that named Bri's write-up with one sentence on the 0.8.0 runbook, keep the Attribution line (provenance), link the live demo where the game is first named. Kaan had edited the Drive writeup doc (not the repo or Notion) on 30 Nov: tagline removed, the "three places value lives" paragraph merged with the regular-balance one, "Confidential claims", section 5 cut after the stablecoin post, section 6 without the Developers Meeting line. The Drive doc is the text of record. Done: the number is off the title, the card, the README, the package description and this spec's title; Kaan's edits are in the repo note and the Notion page; the live demo link is in section 1; card re-rendered, still 00 and the video re-assembled under the same 23 Nov name, Drive files replaced in place; the Notion preface is Maz's sentence. Internal names keep the number: the DR-6 card and the hand-in file names.

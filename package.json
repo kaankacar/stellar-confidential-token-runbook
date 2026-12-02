@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "The six confidential token steps and the auditor decrypt, run on Stellar testnet against OpenZeppelin's stable stellar-confidential 0.8.0. Field Note No. 04.",
+  "description": "The six confidential token steps and the auditor decrypt, run on Stellar testnet against OpenZeppelin's stable stellar-confidential 0.8.0. Field Note: Confidential Tokens on Stellar.",
   "license": "MIT",
   "engines": {
     "node": ">=22"

@@ -1,8 +1,6 @@
-# Field Note No. 04: Confidential Tokens on Stellar
+# Field Note: Confidential Tokens on Stellar
 
-*register / transfer / audit. 2026.*
-
-![Field Note No. 04 card](card/card.png)
+![Field Note card](card/card.png)
 
 ## Attribution
 
@@ -13,7 +11,7 @@
 
 ## 1. What I built
 
-There are two things in this note. The game is Bri's. Who Ate Gerald? is an eight-player social deduction game where confidential token transfers are the clues. Players make private purchases, look into each other's spending, accuse their neighbors, and try to find the werebear before it eats the whole village.
+There are two things in this note. The game is Bri's. [Who Ate Gerald?](https://gerald.stellar.buzz) is an eight-player social deduction game where confidential token transfers are the clues. Players make private purchases, look into each other's spending, accuse their neighbors, and try to find the werebear before it eats the whole village.
 
 Players log in with Freighter, pick a character, and get secretly assigned as a villager or a werebear. During the day everyone shops at four stores. Some items protect you, some expose other players, some just create chaos. You can even buy Gerald's fingers (Gerald was the first villager the werebear ate, which is how everyone knows there's one around).
 
@@ -55,13 +53,11 @@ Then I repeated runs 0, 2 and 3 on my own deployment. Same results, 0.107 XLM in
 
 ## 3. The mental model that helped me understand
 
-This is the model from Bri's draft, in my words. It's the one I use now. There are three places value lives.
-
-Your regular balance is real XLM in your Stellar account, the amount you see in Freighter. It's public.
+This is the model from Bri's draft, in my words. It's the one I use now. There are three places value lives. Your regular balance is real XLM in your Stellar account, the amount you see in Freighter. It's public.
 
 The contract pool: the confidential token contract wraps regular XLM and holds everything deposited in one shared pool. The pool's total is public, but who owns what inside it isn't. You can wrap any SEP-41 asset; the game uses XLM.
 
-Your confidential claims: the contract keeps an internal ledger entry for every registered participant. Your entry holds your public keys, your auditor configuration, a pending balance and a spendable balance. The balance fields don't contain readable numbers. Each one is a Pedersen commitment, a balance combined with a large random secret and represented as a point on an elliptic curve. Anyone can read the commitment bytes on chain, but the bytes don't reveal the balance. Only someone with the opening (the original amount and its random secret) can interpret it, so your device has to keep track of what it needs to open and update your commitments.
+Confidential claims: the contract keeps an internal ledger entry for every registered participant. Your entry holds your public keys, your auditor configuration, a pending balance and a spendable balance. The balance fields don't contain readable numbers. Each one is a Pedersen commitment, a balance combined with a large random secret and represented as a point on an elliptic curve. Anyone can read the commitment bytes on chain, but the bytes don't reveal the balance. Only someone with the opening (the original amount and its random secret) can interpret it, so your device has to keep track of what it needs to open and update your commitments.
 
 Pending works as an inbox and spendable as a pocket. Deposits and incoming transfers land in pending. Other participants can add to it by paying you, but they can't spend from it, and neither can you. You first merge the whole pending balance into spendable, all or nothing. Transfers and withdrawals come out of spendable, and only actions you authorize can change it.
 
@@ -98,9 +94,7 @@ The log is [friction-log.md](https://github.com/kaankacar/stellar-confidential-t
 
 ## 5. Where I think this goes
 
-Games aren't what this was built for, and Bri says so in her draft. But the patterns in Gerald (a public pool with private claims, an inbox that absorbs the outside world, an auditor who can open every amount) map directly onto payroll, supplier payments or treasury moves.
-
-I think the stable release is where this starts for real. Issuers get the compliance extension in the same crate: freezing, an authorization policy, clawback. OpenZeppelin has a designated-auditor and approval-gate profile for real-world assets open as [PR #976](https://github.com/OpenZeppelin/stellar-contracts/pull/976), and Boyan Barakov's [issuer-controlled confidential stablecoin](https://stellar.org/blog/developers/practical-confidential-stablecoins-an-issuer-controlled-architecture) post is the design to read first. Two things to watch before mainnet. The verifier only accepts the non-zero-knowledge UltraHonk flavour today, so OpenZeppelin doesn't yet guarantee that the proofs themselves keep amounts private, and Nethermind's zero-knowledge verifier is [PR #38](https://github.com/NethermindEth/rs-soroban-ultrahonk/pull/38), still open. And the wallet side: a client has to keep openings it can only read from a seven-day event window, or run an indexer. I'd watch for the first wallet that does both well.
+Games aren't what this was built for, and Bri says so in her draft. But the patterns in Gerald (a public pool with private claims, an inbox that absorbs the outside world, an auditor who can open every amount) map directly onto payroll, supplier payments or treasury moves. I think the stable release is where this starts for real. Issuers get the compliance extension in the same crate: freezing, an authorization policy, clawback. OpenZeppelin has a designated-auditor and approval-gate profile for real-world assets open as [PR #976](https://github.com/OpenZeppelin/stellar-contracts/pull/976), and Boyan Barakov's [issuer-controlled confidential stablecoin](https://stellar.org/blog/developers/practical-confidential-stablecoins-an-issuer-controlled-architecture) post is the design to read first.
 
 ## 6. Try it yourself
 
@@ -119,4 +113,4 @@ pnpm auditor -- --log runs/run3.log     # decrypt the transfer, check Bob's empt
 
 Set `AUDITOR_SECRET_HEX` in `.env` to the demo auditor's secret from `packages/app/lib/deployment.ts` of the [demo repo](https://github.com/brozorec/stellar-confidential-token-demo) before `pnpm auditor`. To deploy your own token, follow the demo repo's `pnpm build:contracts` and `pnpm deploy:contracts` with Stellar CLI 28.1.0 or newer, then put the four contract ids in `config/deployment.own.json` and add `--deployment own`.
 
-Read [OpenZeppelin's docs](https://docs.openzeppelin.com/stellar-contracts/tokens/confidential/confidential), the [protocol docs in the repo](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/confidential/docs) and the [privacy page](https://developers.stellar.org/docs/build/apps/privacy). Bring questions to the next Stellar Developers Meeting.
+Read [OpenZeppelin's docs](https://docs.openzeppelin.com/stellar-contracts/tokens/confidential/confidential), the [protocol docs in the repo](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/confidential/docs) and the [privacy page](https://developers.stellar.org/docs/build/apps/privacy).
