@@ -1,6 +1,7 @@
 // Renders the "pairing" opener the Field Notes template asks for: the etched card beside a real
 // screenshot from the build session, on the same paper.
 //   node docs/field-note/card/render-pair.mjs <screenshot.png> "<caption>" <out.png>
+// PHOTO_ONLY=1 drops the card and centres the screenshot on the paper.
 import puppeteer from 'puppeteer-core';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -11,6 +12,7 @@ const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Conte
 const [photoArg, caption = '', outArg = 'pair.png'] = process.argv.slice(2);
 if (!photoArg) { console.error('usage: render-pair.mjs <screenshot.png> "<caption>" <out.png>'); process.exit(1); }
 const W = 2400, H = 1200;
+const photoOnly = process.env.PHOTO_ONLY === '1';
 const card = pathToFileURL(path.join(here, 'card.png')).href;
 const photo = pathToFileURL(path.resolve(photoArg)).href;
 const out = path.resolve(outArg);
@@ -24,8 +26,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
   .card { position: absolute; left: 120px; top: 200px; width: 1120px; transform: rotate(-1.2deg);
           box-shadow: 0 18px 40px rgba(60,40,10,0.22), 0 2px 6px rgba(60,40,10,0.18); }
   .card img { display: block; width: 100%; }
-  .photo { position: absolute; left: 1300px; top: 170px; width: 980px; padding: 22px 22px 86px; background: #fbf7ee;
-           transform: rotate(1.6deg); box-shadow: 0 18px 40px rgba(60,40,10,0.24), 0 2px 6px rgba(60,40,10,0.18); }
+  .photo { position: absolute; left: ${photoOnly ? 300 : 1300}px; top: ${photoOnly ? 60 : 170}px; width: ${photoOnly ? 1760 : 980}px; padding: 22px 22px 86px; background: #fbf7ee;
+           transform: rotate(${photoOnly ? 0.8 : 1.6}deg); box-shadow: 0 18px 40px rgba(60,40,10,0.24), 0 2px 6px rgba(60,40,10,0.18); }
   .photo img { display: block; width: 100%; }
   .photo .cap { position: absolute; left: 26px; bottom: 26px; margin: 0;
     font-family: "Special Elite", "Courier New", Courier, monospace; font-size: 24px; letter-spacing: 0.4px; color: #2a2520; }
@@ -48,10 +50,9 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
   <rect width="${W}" height="${H}" filter="url(#mottle)" opacity="0.45"/>
   <rect width="${W}" height="${H}" filter="url(#grain)" opacity="0.22"/>
 </svg>
-<div class="card"><img src="${card}"></div>
+${photoOnly ? '' : `<div class="card"><img src="${card}"></div>`}
 <div class="photo"><img src="${photo}"><p class="cap">${caption.replace(/</g, '&lt;')}</p></div>
-<div class="tape" style="left: 1690px; top: 150px;"></div>
-<div class="tape" style="left: 300px; top: 180px; transform: rotate(3deg);"></div>
+${photoOnly ? `<div class="tape" style="left: 1120px; top: 40px;"></div>` : `<div class="tape" style="left: 1690px; top: 150px;"></div>\n<div class="tape" style="left: 300px; top: 180px; transform: rotate(3deg);"></div>`}
 <div class="layer vignette"></div>
 </body></html>`;
 
