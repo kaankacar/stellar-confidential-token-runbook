@@ -17,7 +17,7 @@ scripts/recon.ts                run 0: interfaces, verification keys vs the bund
 scripts/lifecycle.ts            run 2: the six steps with recoverable keys
 scripts/audit.ts                run 3: events, the auditor decrypt, the recipient's explorer page, fees
 scripts/lib/                    logger, deployment config, key derivation, testnet plumbing
-docs/field-note/                the note, the friction logs, the run logs, the card, the stills
+docs/field-note/                the note, the friction log, the run logs, the card, the stills
 state/                          gitignored: throwaway keys and openings
 ```
 
@@ -63,9 +63,8 @@ Both wrap the native XLM Stellar Asset Contract. Testnet only; there is no confi
 
 - OpenZeppelin: [docs](https://docs.openzeppelin.com/stellar-contracts/tokens/confidential/confidential), [`packages/confidential` at v0.8.0](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/confidential), [release notes](https://github.com/OpenZeppelin/stellar-contracts/releases/tag/v0.8.0), [crate](https://crates.io/crates/stellar-confidential/0.8.0).
 - SDK: [brozorec/stellar-confidential-token-sdk](https://github.com/brozorec/stellar-confidential-token-sdk). Demo: [repo](https://github.com/brozorec/stellar-confidential-token-demo), [site](https://stellar-confidential-token-demo.billowing-moon-0c6f.workers.dev/).
-- Verifier: [NethermindEth/rs-soroban-ultrahonk](https://github.com/NethermindEth/rs-soroban-ultrahonk).
 - Stellar docs: [Privacy on Stellar](https://developers.stellar.org/docs/build/apps/privacy).
 
 ## Field note
 
-This repo is the runbook behind the Field Note "Confidential Tokens on Stellar". The note, the friction logs, the run logs, the card and the stills live in [docs/field-note](docs/field-note).
+This repo is the runbook behind the Field Note "Confidential Tokens on Stellar". The note, the friction log, the run logs, the card and the stills live in [docs/field-note](docs/field-note).

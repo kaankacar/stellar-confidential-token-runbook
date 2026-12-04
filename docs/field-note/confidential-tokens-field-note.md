@@ -63,7 +63,7 @@ The auditor is an encryption keypair. You pick yours when you register, permanen
 
 ## 4. Friction log
 
-The log is [friction-log.md](https://github.com/kaankacar/stellar-confidential-token-runbook/blob/main/docs/field-note/friction-log.md): 10 rows, only the problems OpenZeppelin can act on.
+The log is [friction-log.md](https://github.com/kaankacar/stellar-confidential-token-runbook/blob/main/docs/field-note/friction-log.md): 7 rows, only the problems OpenZeppelin can act on.
 
 What I'd fix first: publish the SDK or reserve the name (`npm install stellar-confidential-token-sdk` installs an unrelated project today), make the end-to-end example derive keys the recoverable way since registration is single-use, and use one name for the inbox balance (the blog says pending, the code and the docs say `receiving`).
 
