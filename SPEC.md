@@ -40,7 +40,7 @@ Repo `kaankacar/stellar-confidential-token-runbook`, local folder `/Users/kaanka
 - Runs 2 and 3 target the public 0.8.0 deployment. Run 1 (own deployment) is time-boxed to two hours; if it works, runs 2 and 3 repeat on it, otherwise its failure is a friction row.
 - Keys are recoverable: SEP-53 signature over `skSigningPayload(token, account)` by the Stellar keypair, verified, obtained twice, then `deriveSk` and `deriveKeys`. Never `randomScalar()` for an account that registers.
 - Every log line that mentions a transaction carries its hash, ledger and fee. Openings (`r`), secret scalars and signer roots never reach a log.
-- No feedback aimed at Stellar or SDF anywhere. Stellar-side facts (the stale privacy page) go in `friction-log-full.md` as plain rows with a workaround, never with an Ask.
+- No feedback aimed at Stellar or SDF anywhere. Stellar-side facts (the stale privacy page) stay out of the friction log.
 - Card caption: `Confidential Tokens on Stellar` / `register / transfer / audit` / `2026` (the series number came off on 2 Dec, see the addendum).
 
 ## Repo layout
@@ -51,7 +51,7 @@ config/deployment.own.json         written by run 1 if it succeeds (public field
 scripts/recon.ts  lifecycle.ts  audit.ts
 scripts/lib/log.ts  config.ts  keys.ts  stellar.ts
 state/                             JsonFileStore files (gitignored)
-docs/field-note/confidential-tokens-field-note.md  friction-log.md  friction-log-full.md
+docs/field-note/confidential-tokens-field-note.md  friction-log.md
 docs/field-note/runs/*.log  card/  shots.mjs  typer.html  shots/  clips/  assemble-video.sh  handin/
 ```
 
@@ -62,7 +62,7 @@ docs/field-note/runs/*.log  card/  shots.mjs  typer.html  shots/  clips/  assemb
 
 ## Docs and hand-in (owner: Kaan's session)
 - Write-up `docs/field-note/confidential-tokens-field-note.md`: Attribution; 1 What we built; 2 How it went (2a the game, 2b the six steps on v0.8.0); 3 The mental model that made it click; 4 Friction log; 5 Where we think this goes; 6 Try it yourself. Short sentences, no em dashes, ISO Z timestamps, only numbers that carry a finding.
-- `friction-log.md`: `# | While doing | What went wrong | Fix or workaround`, rows O1… for OpenZeppelin only, each Fix cell ends with "Ask: …". No Status column (removed 30 Nov: every row was "open" and Kaan found the column pointless; the full log marks by-design and fixed rows inside the Fix cell). `friction-log-full.md`: sections A Release and SDK packaging, B Keys and registration, C Proving and submitting, D Reading state back, E Docs and tooling.
+- `friction-log.md`: `# | While doing | What went wrong | Fix or workaround`, rows O1… for OpenZeppelin only, each Fix cell ends with "Ask: …". No Status column (removed 30 Nov: every row was "open" and Kaan found the column pointless). There is no long log: Kaan deleted `friction-log-full.md` on 5 Dec.
 - Stills `DR-6_confidential-tokens-field-note_<NN>-<slug>.png`, video `DR-6_confidential-tokens-field-note_<date>.mp4`, Drive `Demos + Field Notes/Confidential Tokens`, Google Docs by markdown import, Notion page from the Field Notes template, DR-6 Deliverable link, Bri reviews before Shipped.
 
 ## Conventions
@@ -90,4 +90,4 @@ Notion draft: https://app.notion.com/p/4216aaa26f6981a7b70ddd56328f98cf (child o
 
 **2 Dec 2026, changelog.** Maz wants a changelog on each Field Note for later releases (the CT client SDK first). The note now ends with an unnumbered "Changelog" section, one dated bullet per version the note was run against; first entry 2 December 2026, 0.8.0 and SDK commit aad1706. Same section in the Notion page and the Drive doc. When the SDK ships, add a bullet and re-run what changed.
 
-**4 Dec 2026, memo rewrite.** Maz and Alex Voto asked for a shorter, personal memo: what was built, what was hard, where to start; the SDK called out as a demo, not for production. Kaan rewrote the note by hand in Notion; the Drive writeup doc and the repo note are synced from that page. The game sections and every reference to Bri's draft are gone; the game is a live example in the intro and Attribution. The note no longer links friction-log-full.md (the file stays in the repo). Two screenshots are in the body (03 and 05). About 1,100 words of prose, down from about 2,670. The short friction log intro no longer cites Bri's write-up.
+**4 Dec 2026, memo rewrite.** Maz and Alex Voto asked for a shorter, personal memo: what was built, what was hard, where to start; the SDK called out as a demo, not for production. Kaan rewrote the note by hand in Notion; the Drive writeup doc and the repo note are synced from that page. The game sections and every reference to Bri's draft are gone; the game is a live example in the intro and Attribution. The note no longer links a long friction log; on 5 Dec Kaan deleted `friction-log-full.md` from the repo. Two screenshots are in the body (03 and 05). About 1,100 words of prose, down from about 2,670. The short friction log intro no longer cites Bri's write-up.
