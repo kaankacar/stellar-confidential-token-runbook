@@ -1,6 +1,6 @@
 # Friction log: Confidential Tokens on Stellar (OpenZeppelin, stellar-confidential 0.8.0)
 
-What Bri Wylde hit while building Who Ate Gerald? on the developer preview (July to September 2026, from her write-up) and what I hit while running the six steps on the stable release (23 November 2026, five weeks after the 20 October 2026 release of `stellar-confidential` 0.8.0). Only the problems that change a developer's experience and that OpenZeppelin can act on. One row per problem: what was being done, what went wrong, and the fix or workaround. The long list, my own mistakes and tooling included, is in [friction-log-full.md](friction-log-full.md). Repo: https://github.com/kaankacar/stellar-confidential-token-runbook. Game: https://github.com/briwylde08/who-ate-gerald.
+What Bri Wylde hit while building Who Ate Gerald? on the developer preview (July to September 2026) and what I hit while running the six steps on the stable release (23 November 2026, five weeks after the 20 October 2026 release of `stellar-confidential` 0.8.0). Only the problems that change a developer's experience and that OpenZeppelin can act on. One row per problem: what was being done, what went wrong, and the fix or workaround. The long list, my own mistakes and tooling included, is in [friction-log-full.md](friction-log-full.md). Repo: https://github.com/kaankacar/stellar-confidential-token-runbook. Game: https://github.com/briwylde08/who-ate-gerald.
 
 | # | While doing | What went wrong | Fix or workaround |
 |---|---|---|---|
