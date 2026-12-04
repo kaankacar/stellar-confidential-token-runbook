@@ -89,3 +89,4 @@ The demo auditor's secret for `pnpm auditor` is in the [demo repo](https://githu
 ## Changelog
 
 - **2 December 2026.** First version, on `stellar-confidential` 0.8.0 and the client SDK at commit `aad1706`.
+- **5 December 2026.** Rewrote the note shorter, around what I ran, what got in the way and where to start. The friction log now has 7 rows, all from my own runs.
